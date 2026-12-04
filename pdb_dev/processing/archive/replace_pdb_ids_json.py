@@ -115,6 +115,10 @@ def process_value(value, old_pdb_id, new_pdb_id):
     elif isinstance(value, list):
         return [process_value(item, old_pdb_id, new_pdb_id) for item in value]
     elif isinstance(value, str):
+        # Beta archive paths start at the /wwpdb root, as in the PDB holdings files:
+        # /pdb_ihm/data/... -> /wwpdb/pdb_ihm/data/... (informatics-isi-edu/pdb-ihm-ops#39)
+        value = re.sub(r'^/pdb_ihm/', '/wwpdb/pdb_ihm/', value)
+
         # Only replace PDB IDs in strings that contain .gz (file paths)
         if '.gz' not in value:
             return value
