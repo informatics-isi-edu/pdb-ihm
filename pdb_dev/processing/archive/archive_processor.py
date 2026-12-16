@@ -652,6 +652,8 @@ class ArchiveProcessor(PipelineProcessor):
         manifest_dir = f'{self.archive_parent}/{self.holding_dir}'
         os.makedirs(manifest_dir, exist_ok=True)
 
+        # Always create pdb_ihm/data; data/entries is created only when there are files to archive
+        os.makedirs(os.path.dirname(os.path.normpath(f'{self.archive_parent}/{self.released_entry_dir}')), exist_ok=True)
         
         """
         Download the new/re released files to data archive dir
